@@ -11,6 +11,9 @@ import 'target.dart';
 import 'util.dart';
 
 final _log = Logger('go_builder');
+final _nowBuildTime = DateTime.now();
+final _coreBuildTime =
+    'github.com/metacubex/mihomo/constant.BuildTime=${_nowBuildTime.year}-${_nowBuildTime.month}-${_nowBuildTime.day}:${_nowBuildTime.hour}';
 
 class GoBuilder {
   GoBuilder({
@@ -87,6 +90,7 @@ class GoBuilder {
     config.goLdflags,
     if (config.coreVersion.isNotEmpty)
       '-X $_versionSymbol=${config.coreVersion}',
+    '-X $_coreBuildTime',
   ].join(' ');
 
   List<String> _buildArguments(Target target, {String? outFile}) => [

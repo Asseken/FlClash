@@ -220,7 +220,7 @@ void main() {
     return workflow['jobs']['upload']['steps'] as YamlList;
   }
 
-  test('a release is announced once its packages are out, and pruned last', () {
+  test('release pruning runs last without external publishing steps', () {
     final steps = [
       for (final step in releaseSteps()) (step as YamlMap)['name'] as String?,
     ];
@@ -229,11 +229,12 @@ void main() {
       return steps.indexOf(name);
     }
 
-    final announced = at('Post to Telegram');
-    expect(announced, greaterThan(at('Release')));
-    expect(announced, greaterThan(at('Push to Homebrew tap')));
-    expect(announced, greaterThan(at('Push to fdroid repo')));
-    expect(at('Delete superseded prereleases'), steps.length - 1);
+    final prune = at('Delete superseded prereleases');
+    expect(prune, greaterThan(at('Release')));
+    expect(prune, steps.length - 1);
+    expect(steps, isNot(contains('Post to Telegram')));
+    expect(steps, isNot(contains('Push to Homebrew tap')));
+    expect(steps, isNot(contains('Push to fdroid repo')));
   });
 
   test('the prune fails when a page of the release list does', () {

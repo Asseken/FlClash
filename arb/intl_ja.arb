@@ -409,6 +409,7 @@
   "remove": "削除",
   "noNetwork": "ネットワークがありません",
   "exportLogs": "ログをエクスポート",
+  "clearLogs": "ログを消去",
   "exportSuccess": "エクスポートが完了しました",
   "iconStyle": "アイコンスタイル",
   "iconStyleFilled": "背景あり",

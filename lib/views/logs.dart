@@ -73,6 +73,12 @@ class _LogsViewState extends ConsumerState<LogsView>
         onPressed: _handleExport,
       ),
       PopupMenuItem(
+        glyph: AppGlyphs.delete,
+        label: appLocalizations.clearLogs,
+        danger: true,
+        onPressed: _handleClear,
+      ),
+      PopupMenuItem(
         glyph: AppGlyphs.sliders,
         label: appLocalizations.logLevel,
         subtitle: logLevel.name,
@@ -110,6 +116,11 @@ class _LogsViewState extends ConsumerState<LogsView>
         message: TextSpan(text: appLocalizations.exportSuccess),
       ),
     );
+  }
+
+  void _handleClear() {
+    ref.read(logsProvider.notifier).clear();
+    _setLogs(const <Log>[]);
   }
 
   void _setLogs(List<Log> logs) {

@@ -409,6 +409,7 @@
   "remove": "Quitar",
   "noNetwork": "Sin red",
   "exportLogs": "Exportar registros",
+  "clearLogs": "Borrar registros",
   "exportSuccess": "Exportación completada",
   "iconStyle": "Estilo de icono",
   "iconStyleFilled": "Relleno",

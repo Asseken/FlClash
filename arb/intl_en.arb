@@ -458,6 +458,7 @@
   "remove": "Remove",
   "noNetwork": "No network",
   "exportLogs": "Export logs",
+  "clearLogs": "Clear logs",
   "exportSuccess": "Export successful",
   "iconStyle": "Icon style",
   "iconStyleFilled": "Filled",

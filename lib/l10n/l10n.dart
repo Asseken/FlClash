@@ -2568,6 +2568,12 @@ abstract class AppLocalizations {
   /// **'Export logs'**
   String get exportLogs;
 
+  /// No description provided for @clearLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear logs'**
+  String get clearLogs;
+
   /// No description provided for @exportSuccess.
   ///
   /// In en, this message translates to:

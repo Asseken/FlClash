@@ -1323,6 +1323,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportLogs => 'Экспорт логов';
 
   @override
+  String get clearLogs => 'Очистить логи';
+
+  @override
   String get exportSuccess => 'Экспорт выполнен';
 
   @override

@@ -1285,6 +1285,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get exportLogs => '로그 내보내기';
 
   @override
+  String get clearLogs => '로그 지우기';
+
+  @override
   String get exportSuccess => '내보내기 완료';
 
   @override

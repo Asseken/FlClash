@@ -196,6 +196,7 @@ void main() {
       await tester.tap(find.byTooltip('More'));
       await tester.pumpAndSettle();
       expect(find.text('Export logs'), findsOneWidget);
+      expect(find.text('Clear logs'), findsOneWidget);
       expect(find.text('Filter'), findsNothing);
       await tester.tapAt(Offset.zero);
       await tester.pumpAndSettle();
@@ -225,6 +226,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(container.read(patchClashConfigProvider).logLevel, LogLevel.debug);
+  });
+
+  testWidgets('the menu clears logs from the provider and list', (
+    tester,
+  ) async {
+    await pumpLogsView(tester);
+
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear logs'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(logsProvider).list, isEmpty);
+    expect(find.byType(LogItem), findsNothing);
   });
 
   testWidgets('tapping the level reports it for filtering', (tester) async {

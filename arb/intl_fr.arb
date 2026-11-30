@@ -409,6 +409,7 @@
   "remove": "Retirer",
   "noNetwork": "Aucun réseau",
   "exportLogs": "Exporter les journaux",
+  "clearLogs": "Effacer les journaux",
   "exportSuccess": "Exportation réussie",
   "iconStyle": "Style des icônes",
   "iconStyleFilled": "Pleines",

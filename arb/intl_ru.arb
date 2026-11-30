@@ -409,6 +409,7 @@
   "remove": "Убрать",
   "noNetwork": "Нет сети",
   "exportLogs": "Экспорт логов",
+  "clearLogs": "Очистить логи",
   "exportSuccess": "Экспорт выполнен",
   "iconStyle": "Стиль значков",
   "iconStyleFilled": "С подложкой",

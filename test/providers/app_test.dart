@@ -332,6 +332,22 @@ void main() {
       ]);
     });
 
+    test('Logs.clear resets the buffer and reaches listeners', () {
+      final notifier = container.read(logsProvider.notifier);
+      notifier.add(Log.app('before'));
+      final revisions = <int>[];
+      final subscription = container.listen(
+        logsProvider.select((state) => state.revision),
+        (_, next) => revisions.add(next),
+      );
+      addTearDown(subscription.close);
+
+      notifier.clear();
+
+      expect(container.read(logsProvider).list, isEmpty);
+      expect(revisions, [0]);
+    });
+
     test('Requests.addRequest reaches listeners', () {
       container.read(requestsProvider.notifier).value = ConnectionLog(3);
       var notifications = 0;

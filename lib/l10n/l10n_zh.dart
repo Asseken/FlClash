@@ -867,6 +867,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backgroundBlur => '背景模糊';
 
   @override
+  String get backgroundImage => '背景图片';
+
+  @override
+  String get backgroundImageDesc => '设置全局背景图片';
+
+  @override
+  String get backgroundOpacity => '不透明度';
+
+  @override
+  String get noBackgroundImage => '暂无背景图片';
+
+  @override
   String get liquidGlass => '液态玻璃';
 
   @override

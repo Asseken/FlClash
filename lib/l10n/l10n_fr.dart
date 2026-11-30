@@ -909,6 +909,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backgroundBlur => 'Flou d’arrière-plan';
 
   @override
+  String get backgroundImage => 'Image d’arrière-plan';
+
+  @override
+  String get backgroundImageDesc => 'Définir une image d’arrière-plan globale';
+
+  @override
+  String get backgroundOpacity => 'Opacité';
+
+  @override
+  String get noBackgroundImage => 'Aucune image d’arrière-plan';
+
+  @override
   String get liquidGlass => 'Liquid Glass';
 
   @override

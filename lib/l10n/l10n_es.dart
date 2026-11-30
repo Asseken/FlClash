@@ -910,6 +910,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get backgroundBlur => 'Desenfoque de fondo';
 
   @override
+  String get backgroundImage => 'Imagen de fondo';
+
+  @override
+  String get backgroundImageDesc => 'Establecer una imagen de fondo global';
+
+  @override
+  String get backgroundOpacity => 'Opacidad';
+
+  @override
+  String get noBackgroundImage => 'No hay imágenes de fondo';
+
+  @override
   String get liquidGlass => 'Liquid Glass';
 
   @override

@@ -898,6 +898,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backgroundBlur => 'Background blur';
 
   @override
+  String get backgroundImage => 'Background Image';
+
+  @override
+  String get backgroundImageDesc => 'Set a global background image';
+
+  @override
+  String get backgroundOpacity => 'Opacity';
+
+  @override
+  String get noBackgroundImage => 'No background images';
+
+  @override
   String get liquidGlass => 'Liquid Glass';
 
   @override

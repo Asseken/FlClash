@@ -20,4 +20,5 @@ Future<void> clearAppData() async {
   await File('$databasePath-wal').safeDelete(recursive: true);
   await File('$databasePath-shm').safeDelete(recursive: true);
   await Directory(await appPath.profilesPath).safeDelete(recursive: true);
+  await Directory(await appPath.backgroundDirPath).safeDelete(recursive: true);
 }

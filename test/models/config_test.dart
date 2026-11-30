@@ -998,6 +998,9 @@ void main() {
       expect(props.themeMode, ThemeMode.system);
       expect(props.pureBlack, false);
       expect(props.textScale.scale, 1.0);
+      expect(props.backgroundOpacity, 1.0);
+      expect(props.backgroundImages, isEmpty);
+      expect(props.backgroundImageEnabled, isTrue);
     });
 
     test('safeFromJson returns default on null', () {
@@ -1011,12 +1014,20 @@ void main() {
         themeMode: ThemeMode.light,
         pureBlack: true,
         textScale: TextScale(enable: true, scale: 1.5),
+        backgroundImage: 'background/test.png',
+        backgroundOpacity: 0.6,
+        backgroundImages: ['background/test.png'],
+        backgroundImageEnabled: false,
       );
       final restored = roundTrip(() => props.toJson(), ThemeProps.fromJson);
       expect(restored.primaryColor, 0xFF123456);
       expect(restored.themeMode, ThemeMode.light);
       expect(restored.pureBlack, true);
       expect(restored.textScale.scale, 1.5);
+      expect(restored.backgroundImage, 'background/test.png');
+      expect(restored.backgroundOpacity, 0.6);
+      expect(restored.backgroundImages, ['background/test.png']);
+      expect(restored.backgroundImageEnabled, isFalse);
     });
 
     test('reads an old scheme variant as the nearest color style', () {

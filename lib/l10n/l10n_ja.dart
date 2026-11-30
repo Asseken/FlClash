@@ -871,6 +871,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backgroundBlur => '背景のぼかし';
 
   @override
+  String get backgroundImage => '背景画像';
+
+  @override
+  String get backgroundImageDesc => 'グローバル背景画像を設定';
+
+  @override
+  String get backgroundOpacity => '不透明度';
+
+  @override
+  String get noBackgroundImage => '背景画像がありません';
+
+  @override
   String get liquidGlass => 'リキッドグラス';
 
   @override

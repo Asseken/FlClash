@@ -898,6 +898,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backgroundBlur => 'Размытие фона';
 
   @override
+  String get backgroundImage => 'Фоновое изображение';
+
+  @override
+  String get backgroundImageDesc => 'Установить глобальное фоновое изображение';
+
+  @override
+  String get backgroundOpacity => 'Непрозрачность';
+
+  @override
+  String get noBackgroundImage => 'Нет фоновых изображений';
+
+  @override
   String get liquidGlass => 'Жидкое стекло';
 
   @override

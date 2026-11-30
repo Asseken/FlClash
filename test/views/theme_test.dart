@@ -289,6 +289,26 @@ void main() {
     });
   });
 
+  group('background image', () {
+    testWidgets('shows an empty gallery and toggles the setting', (
+      tester,
+    ) async {
+      await pumpThemeView(tester);
+      final toggle = find.text('Background Image');
+
+      expect(readTheme().backgroundImageEnabled, isTrue);
+      expect(find.text('No background images'), findsOneWidget);
+
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(readTheme().backgroundImageEnabled, isFalse);
+
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(readTheme().backgroundImageEnabled, isTrue);
+    });
+  });
+
   group('pure black', () {
     testWidgets('switches both ways', (tester) async {
       await pumpThemeView(tester);

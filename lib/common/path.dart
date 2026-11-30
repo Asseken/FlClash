@@ -84,6 +84,10 @@ class AppPath {
     return join(mHomeDirPath, 'database.sqlite');
   }
 
+  Future<String> get backgroundDirPath async {
+    return join(await homeDirPath, backgroundDirectoryName);
+  }
+
   Future<String> get tempFilePath async {
     final mTempDir = await _tempDir.value;
     return join(mTempDir.path, 'temp$uniqueId');

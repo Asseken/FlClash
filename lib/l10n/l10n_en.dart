@@ -886,6 +886,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlyStatisticsProxy => 'Only count proxy traffic';
 
   @override
+  String get proxyTraffic => 'Proxy:';
+
+  @override
+  String get directTraffic => 'Direct:';
+
+  @override
   String get showNotificationStopAction => 'Stop button in notification';
 
   @override

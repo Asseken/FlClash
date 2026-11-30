@@ -1130,6 +1130,8 @@ void main() {
     );
     final zh = container.read(sharedStateProvider);
     expect(zh.stopText, isNot(en.stopText));
+    expect(zh.proxyTraffic, isNot(en.proxyTraffic));
+    expect(zh.directTraffic, isNot(en.directTraffic));
     expect(zh.stopTip, isNot(en.stopTip));
     expect(zh.startTip, isNot(en.startTip));
   });

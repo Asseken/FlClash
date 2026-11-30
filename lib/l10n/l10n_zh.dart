@@ -855,6 +855,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onlyStatisticsProxy => '仅统计代理流量';
 
   @override
+  String get proxyTraffic => '代理:';
+
+  @override
+  String get directTraffic => '直连:';
+
+  @override
   String get showNotificationStopAction => '通知栏显示停止按钮';
 
   @override

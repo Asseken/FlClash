@@ -886,6 +886,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onlyStatisticsProxy => 'Учитывать только трафик прокси';
 
   @override
+  String get proxyTraffic => 'Прокси:';
+
+  @override
+  String get directTraffic => 'Прямой:';
+
+  @override
   String get showNotificationStopAction => 'Кнопка остановки в уведомлении';
 
   @override

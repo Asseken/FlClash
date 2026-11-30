@@ -1752,6 +1752,18 @@ abstract class AppLocalizations {
   /// **'Only count proxy traffic'**
   String get onlyStatisticsProxy;
 
+  /// No description provided for @proxyTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy:'**
+  String get proxyTraffic;
+
+  /// No description provided for @directTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct:'**
+  String get directTraffic;
+
   /// No description provided for @showNotificationStopAction.
   ///
   /// In en, this message translates to:

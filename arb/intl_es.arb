@@ -273,6 +273,8 @@
   "appIconDesign": "Diseño del icono de la app",
   "autoCloseConnections": "Cerrar conexiones automáticamente",
   "onlyStatisticsProxy": "Contar solo el tráfico del proxy",
+  "proxyTraffic": "Proxy:",
+  "directTraffic": "Direct:",
   "showNotificationStopAction": "Botón de detener en la notificación",
   "pureBlackMode": "Modo negro puro",
   "sidebar": "Barra lateral",

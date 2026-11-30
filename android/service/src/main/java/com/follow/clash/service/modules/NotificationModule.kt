@@ -35,6 +35,7 @@ private data class ExtendedNotificationParams(
     val stopText: String,
     val showStopAction: Boolean,
     val contentText: String,
+    val directText: String,
 )
 
 internal class NotificationModule(
@@ -44,12 +45,16 @@ internal class NotificationModule(
     private val speedTexts = SpeedTextReader()
 
     private val NotificationParams.extended: ExtendedNotificationParams
-        get() = ExtendedNotificationParams(
-            title,
-            stopText,
-            showStopAction,
-            speedTexts.read(onlyStatisticsProxy),
-        )
+        get() {
+            val traffic = speedTexts.read(proxyTraffic, directTraffic)
+            return ExtendedNotificationParams(
+                title = title,
+                stopText = stopText,
+                showStopAction = showStopAction,
+                contentText = traffic.proxy,
+                directText = traffic.direct,
+            )
+        }
 
     override fun start() {
         service.ensureNotificationChannel()
@@ -112,10 +117,14 @@ internal class NotificationModule(
     private val stopIntent by lazy { QuickAction.STOP.quickIntent.toPendingIntent }
 
     private fun update(params: ExtendedNotificationParams) {
+        val text = listOf(params.contentText, params.directText)
+            .filter { it.isNotEmpty() }
+            .joinToString("\n")
         service.startForeground(
             with(notificationBuilder) {
                 setContentTitle(params.title)
-                setContentText(params.contentText)
+                setContentText(text)
+                setStyle(NotificationCompat.BigTextStyle().bigText(text))
                 clearActions()
                 if (params.showStopAction) {
                     addAction(0, params.stopText, stopIntent)

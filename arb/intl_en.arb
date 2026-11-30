@@ -322,6 +322,8 @@
   "appIconDesign": "App icon design",
   "autoCloseConnections": "Auto close connections",
   "onlyStatisticsProxy": "Only count proxy traffic",
+  "proxyTraffic": "Proxy:",
+  "directTraffic": "Direct:",
   "showNotificationStopAction": "Stop button in notification",
   "pureBlackMode": "Pure black mode",
   "sidebar": "Sidebar",

@@ -859,6 +859,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onlyStatisticsProxy => '프록시 트래픽만 집계';
 
   @override
+  String get proxyTraffic => '프록시:';
+
+  @override
+  String get directTraffic => '다이렉트:';
+
+  @override
   String get showNotificationStopAction => '알림에 중지 버튼 표시';
 
   @override

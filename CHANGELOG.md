@@ -4,6 +4,9 @@
 
 **Features**
 
+- **android** Split traffic notification (e7da39a)
+- **theme** Add background image (8d89c7d)
+- **logs** Add clear action (23fa941)
 - **about** Icons and even spacing for the update settings on the About page (1951468)
 - **window** Pause live updates on desktop while the screen is asleep or locked (0981835)
 - **update** Install macOS updates from inside the app (73a0182)
@@ -27,6 +30,7 @@
 
 **Bug Fixes**
 
+- **ci** Align workflow and tests for this fork (804440e)
 - **proxies** A rounder, larger delay test icon on proxy cards (0105a4f)
 - **prism_ui** Navigation bar tabs fit their titles, and a tap near a tab's edge selects it (4abbd15)
 - **dashboard** Live connections on the dashboard open on the active ones (8682368)

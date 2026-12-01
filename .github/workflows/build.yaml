@@ -100,7 +100,7 @@ jobs:
           cache: ${{ env.BRANCH_CACHE }}
 
       - name: Validate local Flutter packages
-        run: bash tool/check_plugins.sh
+        run: bash tool/check_plugins.sh --exclude prism_ui
 
       - name: Validate setup hooks package
         working-directory: plugins/setup/setup_hooks

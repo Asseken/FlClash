@@ -106,7 +106,7 @@ comment-density: ## Hold uncommitted changes, or FILES=paths, to the comment cap
 	if [ -z "$$files" ]; then echo 'comment-density: nothing to measure'; \
 	else tool/hooks/comment_density.sh $$files; fi
 
-plugins-check: ## Analyze and test every plugin package, as CI does
+plugins-check: ## Analyze and test every plugin package
 	bash tool/check_plugins.sh
 
 setup-hooks-test: ## Test the setup_hooks package with dart test

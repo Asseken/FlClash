@@ -208,7 +208,7 @@ Native plugin code under `plugins/*/{linux,macos,windows}` is compiled by the CI
 `flutter build <platform> --debug` on every branch push, and by the release matrix on a tag; `tool/check_plugins.sh`
 only analyzes and tests the Dart side.
 
-Root `flutter test` only discovers the root package's `test/` directory by default. Include bundled plugin Dart tests by passing paths explicitly, or run `flutter test` from that plugin package directory, or run `bash tool/check_plugins.sh` to analyze and test every plugin package the way CI does. Native plugin tests under platform folders are not run by `flutter test`.
+Root `flutter test` only discovers the root package's `test/` directory by default. Include bundled plugin Dart tests by passing paths explicitly, or run `flutter test` from that plugin package directory, or run `bash tool/check_plugins.sh` to analyze and test every plugin package locally. Native plugin tests under platform folders are not run by `flutter test`.
 
 For the current Core/service architecture, useful focused checks are:
 
@@ -539,10 +539,11 @@ since its release matrix compiles the same native code. Release builds run only
 in the public repository and start alongside the checks; `upload` publishes
 only once every build and every check job passes.
 
-`bash tool/check_plugins.sh` is that plugin gate, and CI runs the same script.
-It discovers every `plugins/*/pubspec.yaml`, analyzes each package, and runs
-`flutter test` wherever a `*_test.dart` sits anywhere under its `test/`. Adding a
-plugin package needs no workflow edit.
+`bash tool/check_plugins.sh` is the plugin gate. It discovers every
+`plugins/*/pubspec.yaml`, analyzes each package, and runs `flutter test`
+wherever a `*_test.dart` sits anywhere under its `test/`. CI invokes it with
+`--exclude prism_ui`; local runs and `make plugins-check` validate every
+package. Adding a plugin package needs no workflow edit.
 
 ### CI Caches
 

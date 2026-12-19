@@ -63,8 +63,8 @@ class AboutView extends ConsumerWidget {
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.layers),
           title: appLocalizations.ui,
-          url: 'https://github.com/chen08209/prism_ui',
-          label: 'github.com/chen08209/prism_ui',
+          url: 'https://github.com/Asseken/prism_ui',
+          label: 'github.com/Asseken/prism_ui',
         ),
       ],
     );

@@ -362,6 +362,7 @@
   "cacheMaxSize": "Tamaño de caché",
   "fakeipRange6": "Rango Fake-IP (IPv6)",
   "fakeipFilterMode": "Modo de filtro Fake-IP",
+  "fakeipDisableMapping": "Deshabilitar el mapeo Fake-IP",
   "fakeipTtl": "TTL de Fake-IP",
   "reset": "Restablecer",
   "actionView": "Mostrar/Ocultar",

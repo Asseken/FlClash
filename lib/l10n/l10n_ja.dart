@@ -1126,6 +1126,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fakeipFilterMode => 'Fake-IPフィルターモード';
 
   @override
+  String get fakeipDisableMapping => 'Fake-IPマッピングを無効化';
+
+  @override
   String get fakeipTtl => 'Fake-IP TTL';
 
   @override

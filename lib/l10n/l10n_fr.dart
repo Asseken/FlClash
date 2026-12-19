@@ -1175,6 +1175,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get fakeipFilterMode => 'Mode du filtre Fake-IP';
 
   @override
+  String get fakeipDisableMapping => 'Désactiver le mappage Fake-IP';
+
+  @override
   String get fakeipTtl => 'TTL Fake-IP';
 
   @override

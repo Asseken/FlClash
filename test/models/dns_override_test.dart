@@ -269,6 +269,7 @@ fallback-filter:
 ipv6-timeout: 300
 cache-algorithm: arc
 fake-ip-filter-mode: whitelist
+fake-ip-disable-mapping: true
 direct-nameserver-follow-policy: true
 proxy-server-nameserver-policy:
   node.example: [1.1.1.1, 8.8.8.8]
@@ -277,9 +278,13 @@ proxy-server-nameserver-policy:
       expect(result.dns.ipv6Timeout, 300);
       expect(result.dns.cacheAlgorithm, DnsCacheAlgorithm.arc);
       expect(result.dns.fakeIpFilterMode, FakeIpFilterMode.whitelist);
+      expect(result.dns.fakeIpDisableMapping, isTrue);
       expect(result.dns.directNameserverFollowPolicy, isTrue);
       expect(result.dns.proxyServerNameserverPolicy, {
         'node.example': '1.1.1.1, 8.8.8.8',
+      });
+      expect(result.dns.overrideJson({DnsOverrideKey.fakeIpDisableMapping}), {
+        'fake-ip-disable-mapping': true,
       });
       expect(
         result.dns.overrideJson({DnsOverrideKey.proxyServerNameserverPolicy}),

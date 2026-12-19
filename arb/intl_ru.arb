@@ -362,6 +362,7 @@
   "cacheMaxSize": "Размер кэша",
   "fakeipRange6": "Диапазон Fake-IP (IPv6)",
   "fakeipFilterMode": "Режим фильтра Fake-IP",
+  "fakeipDisableMapping": "Отключить сопоставление Fake-IP",
   "fakeipTtl": "TTL Fake-IP",
   "reset": "Сброс",
   "actionView": "Показать/Скрыть",

@@ -233,6 +233,21 @@ void main() {
     expect(find.text(emptyLabel()), findsOneWidget);
   });
 
+  testWidgets('fake IP mapping can be disabled by an override', (tester) async {
+    await pumpView(tester);
+    setKeys({DnsOverrideKey.fakeIpDisableMapping});
+    await tester.pump();
+
+    expect(
+      find.text(currentAppLocalizations.fakeipDisableMapping),
+      findsOneWidget,
+    );
+    await tester.tap(find.byType(Switch).last);
+    await tester.pump();
+
+    expect(config().dns.fakeIpDisableMapping, isTrue);
+  });
+
   testWidgets('a list entry without a description summarises its items', (
     tester,
   ) async {

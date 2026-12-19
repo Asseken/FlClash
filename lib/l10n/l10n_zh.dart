@@ -1122,6 +1122,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fakeipFilterMode => 'Fake-IP过滤模式';
 
   @override
+  String get fakeipDisableMapping => '禁用 Fake-IP 映射';
+
+  @override
   String get fakeipTtl => 'Fake-IP TTL';
 
   @override

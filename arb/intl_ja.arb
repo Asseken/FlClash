@@ -362,6 +362,7 @@
   "cacheMaxSize": "キャッシュサイズ",
   "fakeipRange6": "Fake-IP範囲（IPv6）",
   "fakeipFilterMode": "Fake-IPフィルターモード",
+  "fakeipDisableMapping": "Fake-IPマッピングを無効化",
   "fakeipTtl": "Fake-IP TTL",
   "reset": "リセット",
   "actionView": "表示/非表示",

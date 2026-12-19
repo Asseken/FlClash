@@ -411,6 +411,7 @@
   "cacheMaxSize": "Cache size",
   "fakeipRange6": "Fake-IP range (IPv6)",
   "fakeipFilterMode": "Fake-IP filter mode",
+  "fakeipDisableMapping": "Disable Fake-IP mapping",
   "fakeipTtl": "Fake-IP TTL",
   "reset": "Reset",
   "actionView": "Show/Hide",

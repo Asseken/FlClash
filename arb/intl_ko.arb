@@ -362,6 +362,7 @@
   "cacheMaxSize": "캐시 크기",
   "fakeipRange6": "Fake-IP 범위(IPv6)",
   "fakeipFilterMode": "Fake-IP 필터 모드",
+  "fakeipDisableMapping": "Fake-IP 매핑 비활성화",
   "fakeipTtl": "Fake-IP TTL",
   "reset": "초기화",
   "actionView": "표시/숨기기",

@@ -111,37 +111,30 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
         }
       },
     );
-    ref.listenManual(coreStatusProvider, (prev, next) {
-      if (next == CoreStatus.connected && prev != CoreStatus.connected) {
-        Future(() {
-          if (!mounted) {
-            return;
-          }
-          _openFeeds();
-          if (!ref.read(appSettingProvider).trafficStatistics) {
-            unawaited(ref.read(usageActionProvider.notifier).stop());
-          }
-        });
-      } else if (next != CoreStatus.connected) {
-        _closeFeeds();
-        Future(() {
-          if (!mounted) {
-            return;
-          }
-          ref.read(proxiesActionProvider.notifier).closeGroupsFeed();
-        });
+    ref.listenManual(coreStatusProvider, _onCoreStatusChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
       }
-      if (prev == CoreStatus.connected && next != CoreStatus.connected) {
-        Future(() {
-          if (!mounted) {
-            return;
-          }
-          ref.read(connectionBookProvider).clear();
-          ref.read(requestsProvider.notifier).closeAll();
-        });
+      _onCoreStatusChanged(null, ref.read(coreStatusProvider));
+    });
+  }
+
+  void _onCoreStatusChanged(CoreStatus? prev, CoreStatus next) {
+    if (next == CoreStatus.connected && prev != CoreStatus.connected) {
+      _openFeeds();
+      if (!ref.read(appSettingProvider).trafficStatistics) {
+        unawaited(ref.read(usageActionProvider.notifier).stop());
       }
-      _syncUsage();
-    }, fireImmediately: true);
+    } else if (next != CoreStatus.connected) {
+      _closeFeeds();
+      ref.read(proxiesActionProvider.notifier).closeGroupsFeed();
+    }
+    if (prev == CoreStatus.connected && next != CoreStatus.connected) {
+      ref.read(connectionBookProvider).clear();
+      ref.read(requestsProvider.notifier).closeAll();
+    }
+    _syncUsage();
   }
 
   /// The Android service takes by its own clock, so the app runs no timer

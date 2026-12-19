@@ -18,17 +18,18 @@ void main() {
     final offenders = <String>[];
 
     for (final entity in sourceEntities()) {
-      if (entity is! File ||
-          !entity.path.endsWith('.dart') ||
-          entity.path.contains('/generated/') ||
-          _secretFields.contains(entity.path)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) {
+        continue;
+      }
+      final path = rel(entity.path);
+      if (path.contains('/generated/') || _secretFields.contains(path)) {
         continue;
       }
       final lines = entity.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         if (_passwordInputType.hasMatch(lines[i])) {
           offenders.add(
-            '${entity.path}:${i + 1} — ${lines[i].trim()} makes Android input '
+            '$path:${i + 1} — ${lines[i].trim()} makes Android input '
             'methods treat the field as a password, with no clipboard or '
             'Chinese input; keep autocorrect: false alone.',
           );

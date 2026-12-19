@@ -908,7 +908,7 @@ final class SharedStateProvider
   }
 }
 
-String _$sharedStateHash() => r'5829f80a2f520c27289f29f7bba718fed668e1cd';
+String _$sharedStateHash() => r'd19214dde5fd045f93222b5a6479320769ccce9c';
 
 @ProviderFor(vpnRouteAddress)
 final vpnRouteAddressProvider = VpnRouteAddressProvider._();

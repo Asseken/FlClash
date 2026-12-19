@@ -8,6 +8,8 @@ data class SharedState(
     val stopTip: String = "Stopping VPN...",
     val currentProfileName: String = "FlClash",
     val stopText: String = "Stop",
+    val proxyTraffic: String = "Proxy",
+    val directTraffic: String = "Direct",
     val onlyStatisticsProxy: Boolean = false,
     val showStopAction: Boolean = true,
     val mitm: Boolean = false,

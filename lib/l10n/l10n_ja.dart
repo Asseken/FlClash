@@ -1041,6 +1041,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onlyStatisticsProxy => 'プロキシトラフィックのみ集計';
 
   @override
+  String get proxyTraffic => 'プロキシ:';
+
+  @override
+  String get directTraffic => 'ダイレクト:';
+
+  @override
   String get showNotificationStopAction => '通知に停止ボタンを表示';
 
   @override

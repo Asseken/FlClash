@@ -1471,6 +1471,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exportLogs => 'ログをエクスポート';
 
   @override
+  String get clearLogs => 'ログを消去';
+
+  @override
   String get exportSuccess => 'エクスポートが完了しました';
 
   @override

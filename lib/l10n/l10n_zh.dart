@@ -1464,6 +1464,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportLogs => '导出日志';
 
   @override
+  String get clearLogs => '清空日志';
+
+  @override
   String get exportSuccess => '导出成功';
 
   @override

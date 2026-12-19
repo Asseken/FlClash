@@ -1524,6 +1524,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportLogs => 'Exporter les journaux';
 
   @override
+  String get clearLogs => 'Effacer les journaux';
+
+  @override
   String get exportSuccess => 'Exportation réussie';
 
   @override

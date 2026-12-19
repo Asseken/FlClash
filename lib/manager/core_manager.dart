@@ -113,17 +113,32 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
     );
     ref.listenManual(coreStatusProvider, (prev, next) {
       if (next == CoreStatus.connected && prev != CoreStatus.connected) {
-        _openFeeds();
-        if (!ref.read(appSettingProvider).trafficStatistics) {
-          unawaited(ref.read(usageActionProvider.notifier).stop());
-        }
+        Future(() {
+          if (!mounted) {
+            return;
+          }
+          _openFeeds();
+          if (!ref.read(appSettingProvider).trafficStatistics) {
+            unawaited(ref.read(usageActionProvider.notifier).stop());
+          }
+        });
       } else if (next != CoreStatus.connected) {
         _closeFeeds();
-        ref.read(proxiesActionProvider.notifier).closeGroupsFeed();
+        Future(() {
+          if (!mounted) {
+            return;
+          }
+          ref.read(proxiesActionProvider.notifier).closeGroupsFeed();
+        });
       }
       if (prev == CoreStatus.connected && next != CoreStatus.connected) {
-        ref.read(connectionBookProvider).clear();
-        ref.read(requestsProvider.notifier).closeAll();
+        Future(() {
+          if (!mounted) {
+            return;
+          }
+          ref.read(connectionBookProvider).clear();
+          ref.read(requestsProvider.notifier).closeAll();
+        });
       }
       _syncUsage();
     }, fireImmediately: true);

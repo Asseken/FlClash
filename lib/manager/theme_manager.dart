@@ -21,6 +21,15 @@ ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
     themeSettingProvider.select((state) => state.fontFamily),
   );
   final colorScheme = ref.watch(genColorSchemeProvider(brightness));
+  final hasBackgroundImage = ref.watch(
+    themeSettingProvider.select(
+      (state) =>
+          state.backgroundImageEnabled && state.backgroundImage.isNotEmpty,
+    ),
+  );
+  final scheme = hasBackgroundImage
+      ? colorScheme.withTransparentSurfaces
+      : colorScheme;
   final locales = [
     ?getLocaleForString(locale),
     ...WidgetsBinding.instance.platformDispatcher.locales,
@@ -29,6 +38,7 @@ ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
     platform: defaultTargetPlatform,
     fontFamily: fontFamily,
     colorScheme: colorScheme,
+    hasBackgroundImage: hasBackgroundImage,
     locales: locales.join(','),
   );
   if (_appThemes[brightness] case (
@@ -38,7 +48,7 @@ ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
     return theme;
   }
   final theme = ThemeData(
-    colorScheme: colorScheme,
+    colorScheme: scheme,
     fontFamily: fontFamily,
     fontFamilyFallback: appFontFamilyFallback(
       platform: defaultTargetPlatform,

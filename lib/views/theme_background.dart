@@ -18,6 +18,52 @@ class BackgroundImageItem extends ConsumerStatefulWidget {
 }
 
 class _BackgroundImageItemState extends ConsumerState<BackgroundImageItem> {
+  @override
+  void initState() {
+    super.initState();
+    // The grid reads the settings list, which can miss images already stored
+    // on disk. Reconcile once the first frame is done: mutating a provider
+    // during build throws.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _syncStoredImages();
+      }
+    });
+  }
+
+  Future<void> _syncStoredImages() async {
+    final stored = await backgroundHelper.listImages();
+    if (!mounted) {
+      return;
+    }
+    ref.read(themeSettingProvider.notifier).update((state) {
+      final known = state.backgroundImages.toSet();
+      final onDisk = stored.toSet();
+      final missing = stored.where((path) => !known.contains(path)).toList();
+      final gone = state.backgroundImages
+          .where((path) => !onDisk.contains(path))
+          .toList();
+      if (missing.isEmpty && gone.isEmpty) {
+        return state;
+      }
+      final backgroundImages = [
+        ...state.backgroundImages.where(onDisk.contains),
+        ...missing,
+      ];
+      // Only fall back when the selected image is the one that disappeared;
+      // never pick a different wallpaper on the user's behalf.
+      final selectedGone =
+          state.backgroundImage.isNotEmpty &&
+          !onDisk.contains(state.backgroundImage);
+      return state.copyWith(
+        backgroundImages: backgroundImages,
+        backgroundImage: selectedGone
+            ? (backgroundImages.isNotEmpty ? backgroundImages.first : '')
+            : state.backgroundImage,
+      );
+    });
+  }
+
   Future<void> _handleAdd() async {
     final path = await picker.pickerImage();
     if (path == null) {

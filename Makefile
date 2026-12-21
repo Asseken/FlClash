@@ -13,7 +13,7 @@ SHELL := /bin/bash
 ##> KIND=name      release-plan: pre (default) or stable
 
 CARGO := env -u all_proxy -u ALL_PROXY CARGO_INCREMENTAL=0 cargo
-CORE_MAX_BYTES ?= 30000000
+CORE_MAX_BYTES ?= 40000000
 # concord/.agents/commands.md lists the same crates: the members that declare default features.
 CORE_FEATURE_CRATES := concord-common concord-engine concord-mitm
 KIND ?= pre

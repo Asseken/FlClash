@@ -40,7 +40,7 @@ file-lines test/features/profile_views_test.dart 1060
 file-lines test/manager/core_manager_test.dart 3097
 file-lines test/manager/window_header_test.dart 791
 file-lines test/manager/window_manager_test.dart 792
-file-lines test/models/config_test.dart 1786
+file-lines test/models/config_test.dart 1597
 file-lines test/pages/editor_keyboard_test.dart 710
 file-lines test/pages/editor_load_test.dart 836
 file-lines test/pages/home_test.dart 2863
@@ -49,7 +49,7 @@ file-lines test/plugins/code_forge/editing_test.dart 1697
 file-lines test/plugins/code_forge/folding_test.dart 855
 file-lines test/plugins/code_forge/painting_test.dart 654
 file-lines test/providers/action_test.dart 1406
-file-lines test/providers/app_test.dart 682
+
 file-lines test/providers/backup_action_test.dart 989
 file-lines test/providers/clash_providers_action_test.dart 909
 file-lines test/providers/custom_import_test.dart 1889
@@ -60,7 +60,7 @@ file-lines test/providers/proxies_action_test.dart 1299
 file-lines test/providers/resource_refresh_test.dart 1284
 file-lines test/providers/routed_probe_test.dart 1345
 file-lines test/providers/setup_action_test.dart 8558
-file-lines test/providers/state_derived_test.dart 1767
+file-lines test/providers/state_derived_test.dart 1736
 file-lines test/views/access_test.dart 919
 file-lines test/views/clash_providers_view_test.dart 635
 file-lines test/views/custom_profile_edit_test.dart 1111
@@ -77,7 +77,7 @@ file-lines test/views/requests_dns_test.dart 1135
 file-lines test/views/requests_http_test.dart 827
 file-lines test/views/requests_test.dart 2843
 file-lines test/views/resources_view_test.dart 682
-file-lines test/views/theme_test.dart 740
+
 file-lines test/views/usage_view_test.dart 862
 file-lines test/widgets/appbar_actions_test.dart 638
 file-lines test/widgets/bar_item_presence_test.dart 1172

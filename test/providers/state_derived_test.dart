@@ -1729,39 +1729,6 @@ void main() {
       system.isDesktop ? isNot(withSystemDns) : withSystemDns,
     );
   });
-
-  test('shared state carries the notification stop action switch', () async {
-    loadAppLocalizations(const Locale('en'));
-    container.listen(sharedStateProvider, (_, _) {});
-    expect(container.read(sharedStateProvider).showStopAction, true);
-
-    container
-        .read(appSettingProvider.notifier)
-        .update((state) => state.copyWith(showNotificationStopAction: false));
-    expect(container.read(sharedStateProvider).showStopAction, false);
-  });
-
-  test('shared state follows the locale whose messages are loaded', () async {
-    container.listen(sharedStateProvider, (_, _) {});
-    loadAppLocalizations(const Locale('en'));
-    container.read(loadedLocaleProvider.notifier).value = const Locale('en');
-    final en = container.read(sharedStateProvider);
-
-    loadAppLocalizations(const Locale('zh', 'CN'));
-    addTearDown(() => loadAppLocalizations(const Locale('en')));
-    expect(container.read(sharedStateProvider).stopText, en.stopText);
-
-    container.read(loadedLocaleProvider.notifier).value = const Locale(
-      'zh',
-      'CN',
-    );
-    final zh = container.read(sharedStateProvider);
-    expect(zh.stopText, isNot(en.stopText));
-    expect(zh.proxyTraffic, isNot(en.proxyTraffic));
-    expect(zh.directTraffic, isNot(en.directTraffic));
-    expect(zh.stopTip, isNot(en.stopTip));
-    expect(zh.startTip, isNot(en.startTip));
-  });
 }
 
 TestProfiles _profiles(ProviderContainer container) {

@@ -18,9 +18,10 @@ import com.follow.clash.common.startForeground
 import com.follow.clash.common.toPendingIntent
 import com.follow.clash.service.R
 import com.follow.clash.service.ServiceConfig
-import com.follow.clash.service.idleSpeedText
-import com.follow.clash.service.speedTexts
+import com.follow.clash.service.idleSplitSpeedText
+import com.follow.clash.service.splitSpeedTexts
 import com.follow.clash.service.models.NotificationParams
+import com.follow.clash.service.models.SplitTrafficText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -36,13 +37,15 @@ private data class ExtendedNotificationParams(
     val stopText: String,
     val showStopAction: Boolean,
     val contentText: String,
+    val directText: String,
 )
 
-private fun NotificationParams.extended(speedText: String) = ExtendedNotificationParams(
+private fun NotificationParams.extended(traffic: SplitTrafficText) = ExtendedNotificationParams(
     title,
     stopText,
     showStopAction,
-    speedText,
+    traffic.proxy,
+    traffic.direct,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -52,7 +55,8 @@ internal class NotificationModule(
 ) : ServiceModule {
     override fun start() {
         service.ensureNotificationChannel()
-        update(ServiceConfig.notificationParams.value.extended(idleSpeedText))
+        val params = ServiceConfig.notificationParams.value
+        update(params.extended(idleSplitSpeedText(params.proxyTraffic, params.directTraffic)))
         scope.launch {
             // Some ROMs, vivo's among them, drop updates posted behind the
             // keyguard, so unlocking restarts the loop to post once more.
@@ -69,10 +73,12 @@ internal class NotificationModule(
             }.collectLatest { screenOn ->
                 if (!screenOn) return@collectLatest
                 val params = ServiceConfig.notificationParams
-                params.map { it.onlyStatisticsProxy }
+                params.map { it.proxyTraffic to it.directTraffic }
                     .distinctUntilChanged()
-                    .flatMapLatest(::speedTexts)
-                    .combine(params) { speedText, current -> current.extended(speedText) }
+                    .flatMapLatest { (proxyLabel, directLabel) ->
+                        splitSpeedTexts(proxyLabel, directLabel)
+                    }
+                    .combine(params) { traffic, current -> current.extended(traffic) }
                     .distinctUntilChanged()
                     .collect(::update)
             }
@@ -106,10 +112,14 @@ internal class NotificationModule(
     private val stopIntent by lazy { QuickAction.STOP.quickIntent.toPendingIntent }
 
     private fun update(params: ExtendedNotificationParams) {
+        val text = listOf(params.contentText, params.directText)
+            .filter { it.isNotEmpty() }
+            .joinToString("\n")
         service.startForeground(
             with(notificationBuilder) {
                 setContentTitle(params.title)
-                setContentText(params.contentText)
+                setContentText(text)
+                setStyle(NotificationCompat.BigTextStyle().bigText(text))
                 clearActions()
                 if (params.showStopAction) {
                     addAction(0, params.stopText, stopIntent)

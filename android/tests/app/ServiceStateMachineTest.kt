@@ -530,11 +530,20 @@ class ServiceStateMachineTest {
             SharedState(
                 currentProfileName = "Work",
                 stopText = "Disconnect",
-                onlyStatisticsProxy = true,
+                proxyTraffic = "Proxy:",
+                directTraffic = "Direct:",
             ),
         )
 
-        assertEquals(NotificationParams("Work", "Disconnect", true), params)
+        assertEquals(
+            NotificationParams(
+                title = "Work",
+                stopText = "Disconnect",
+                proxyTraffic = "Proxy:",
+                directTraffic = "Direct:",
+            ),
+            params,
+        )
     }
 
     @Test
@@ -1164,11 +1173,18 @@ class ServiceStateMachineTest {
             SharedState(
                 currentProfileName = "Work",
                 stopText = "Disconnect",
-                onlyStatisticsProxy = true,
             ),
         )
 
-        assertEquals(listOf(NotificationParams("Work", "Disconnect", true)), host.notificationParams)
+        assertEquals(
+            listOf(
+                NotificationParams(
+                    title = "Work",
+                    stopText = "Disconnect",
+                ),
+            ),
+            host.notificationParams,
+        )
     }
 
     @Test

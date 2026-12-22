@@ -173,6 +173,8 @@ abstract class SharedState with _$SharedState {
     required String startTip,
     required String currentProfileName,
     required String stopText,
+    @Default('') String proxyTraffic,
+    @Default('') String directTraffic,
     required bool onlyStatisticsProxy,
     @Default(true) bool showStopAction,
     @Default(false) bool mitm,

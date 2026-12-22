@@ -276,6 +276,8 @@ SharedState sharedState(Ref ref) {
     onlyStatisticsProxy: appSetting.onlyStatisticsProxy,
     showStopAction: appSetting.showStopAction,
     stopText: currentAppLocalizations.stop,
+    proxyTraffic: currentAppLocalizations.proxyTraffic,
+    directTraffic: currentAppLocalizations.directTraffic,
     stopTip: currentAppLocalizations.stopVpn,
     startTip: currentAppLocalizations.startVpn,
     vpnOptions: ref.watch(vpnOptionsProvider).value,

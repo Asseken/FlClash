@@ -51,6 +51,8 @@ class SharedStateTest {
               "stopTip": "Stopping",
               "currentProfileName": "Work",
               "stopText": "Halt",
+              "proxyTraffic": "Proxy:",
+              "directTraffic": "Direct:",
               "onlyStatisticsProxy": true,
               "showStopAction": false,
               "vpnOptions": {
@@ -77,6 +79,8 @@ class SharedStateTest {
 
         assertEquals("Starting", state.startTip)
         assertEquals("Work", state.currentProfileName)
+        assertEquals("Proxy:", state.proxyTraffic)
+        assertEquals("Direct:", state.directTraffic)
         assertEquals(true, state.onlyStatisticsProxy)
         assertEquals(false, state.showStopAction)
         assertEquals(7890, state.vpnOptions?.port)
@@ -93,6 +97,8 @@ class SharedStateTest {
 
         assertEquals("FlClash", defaults.currentProfileName)
         assertEquals("Stop", defaults.stopText)
+        assertEquals("Proxy", defaults.proxyTraffic)
+        assertEquals("Direct", defaults.directTraffic)
         assertEquals(false, defaults.onlyStatisticsProxy)
         assertEquals(true, defaults.showStopAction)
         assertNull(defaults.vpnOptions)

@@ -212,12 +212,27 @@ void main() {
     await tester.tap(find.byTooltip('More'));
     await tester.pumpAndSettle();
     expect(find.text(LogLevel.error.name), findsOneWidget);
+    expect(find.text('Clear logs'), findsOneWidget);
     await tester.tap(find.text('Log level'));
     await tester.pumpAndSettle();
     await tester.tap(find.text(LogLevel.debug.name).last);
     await tester.pumpAndSettle();
 
     expect(container.read(patchClashConfigProvider).logLevel, LogLevel.debug);
+  });
+
+  testWidgets('the menu clears logs from the provider and list', (
+    tester,
+  ) async {
+    await pumpLogsView(tester);
+
+    await tester.tap(find.byTooltip('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear logs'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(logsProvider).list, isEmpty);
+    expect(find.byType(LogItem), findsNothing);
   });
 
   group('copying a log', () {

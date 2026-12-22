@@ -1516,6 +1516,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportLogs => 'Export logs';
 
   @override
+  String get clearLogs => 'Clear logs';
+
+  @override
   String get exportSuccess => 'Export successful';
 
   @override

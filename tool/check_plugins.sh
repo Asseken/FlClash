@@ -35,7 +35,20 @@ for manifest in "${manifests[@]}"; do
     flutter pub get
     flutter analyze --no-fatal-infos
     if has_tests .; then
-      flutter test --reporter expanded
+      # PLUGIN_TEST_EXCLUDE holds space-separated "<package>:<test file>" pairs
+      # whose tests need the host app's assets, absent from the package bundle.
+      exclude=""
+      for entry in ${PLUGIN_TEST_EXCLUDE:-}; do
+        if [[ "${entry%%:*}" == "$(basename "$package")" ]]; then
+          exclude="${entry#*:}"
+        fi
+      done
+      if [[ -n "$exclude" ]]; then
+        echo "skipping $exclude"
+        flutter test --reporter expanded $(find test -name '*_test.dart' ! -path "$exclude")
+      else
+        flutter test --reporter expanded
+      fi
     else
       echo "no tests in $package"
     fi

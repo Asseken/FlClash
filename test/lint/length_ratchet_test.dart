@@ -16,6 +16,10 @@ const _maxFunctionLines = 120;
 const _ratchetPath = 'test/lint/length_ratchets.txt';
 const _testRoots = ['test', 'plugins/prism_ui/test'];
 
+/// Relative path with forward slashes so the exemptions and ceilings in
+/// [_ratchetPath] match on Windows as well as POSIX.
+String _rel(String path) => p.posix.joinAll(p.split(p.relative(path)));
+
 int _defaultFileCeiling(String path) =>
     _testRoots.any((root) => p.isWithin(root, path))
     ? _maxTestFileLines
@@ -33,10 +37,10 @@ List<File> _dartSourceFiles() {
     for (final entity in sourceEntities())
       if (entity is File &&
           entity.path.endsWith('.dart') &&
-          !_isGeneratedDart(p.relative(entity.path)))
+          !_isGeneratedDart(_rel(entity.path)))
         entity,
   ];
-  files.sort((a, b) => p.relative(a.path).compareTo(p.relative(b.path)));
+  files.sort((a, b) => _rel(a.path).compareTo(_rel(b.path)));
   return files;
 }
 
@@ -45,7 +49,7 @@ List<File> _testFiles() {
     for (final entity in sourceEntities(_testRoots))
       if (entity is File && entity.path.endsWith('_test.dart')) entity,
   ];
-  files.sort((a, b) => p.relative(a.path).compareTo(p.relative(b.path)));
+  files.sort((a, b) => _rel(a.path).compareTo(_rel(b.path)));
   return files;
 }
 
@@ -63,7 +67,7 @@ List<File> _kotlinSourceFiles() {
     for (final entity in dir.listSync(followLinks: false)) {
       if (entity is Directory) {
         final name = p.basename(entity.path);
-        final relative = p.relative(entity.path);
+        final relative = _rel(entity.path);
         if (_prunedAndroidDirs.contains(name) || relative == 'android/tests') {
           continue;
         }
@@ -73,7 +77,7 @@ List<File> _kotlinSourceFiles() {
       }
     }
   }
-  files.sort((a, b) => p.relative(a.path).compareTo(p.relative(b.path)));
+  files.sort((a, b) => _rel(a.path).compareTo(_rel(b.path)));
   return files;
 }
 
@@ -228,7 +232,7 @@ Map<String, int> _measureFiles() {
     ..._kotlinSourceFiles(),
     ..._testFiles(),
   ]) {
-    counts[p.relative(file.path)] = _countLines(file.readAsStringSync());
+    counts[_rel(file.path)] = _countLines(file.readAsStringSync());
   }
   return counts;
 }
@@ -237,7 +241,7 @@ Map<String, int> _measureFunctions() {
   final counts = <String, int>{};
   final features = FeatureSet.latestLanguageVersion();
   for (final file in _dartSourceFiles()) {
-    final relative = p.relative(file.path);
+    final relative = _rel(file.path);
     final result = parseString(
       content: file.readAsStringSync(),
       path: relative,

@@ -79,6 +79,7 @@ lib/providers/actions/setup.dart SetupAction.updateConfig
 lib/providers/actions/setup_tun.dart _SetupTunAuthorization.requestAdmin
 lib/providers/usage.dart usableLabel
 lib/state.dart GlobalState.canCrashCoreFor
+lib/ui/background_image.dart BackgroundImage.decodeSize
 lib/views/config/general/port_form.dart _PortFormState.validatePort
 lib/views/connection/requests.dart RequestsView.httpQuery
 lib/views/dashboard/widgets/memory_detail.dart MemoryDetailSheet.memoryReader

@@ -91,16 +91,13 @@ Set<String> _scanSeams() => {
     if (entity is File &&
         entity.path.endsWith('.kt') &&
         !entity.path.contains('${p.separator}build${p.separator}'))
-      ...kotlinSeams(p.relative(entity.path), entity.readAsStringSync()),
+      ...kotlinSeams(rel(entity.path), entity.readAsStringSync()),
   for (final entity in sourceEntities(uiSourceRoots))
     if (entity is File &&
         entity.path.endsWith('.dart') &&
         !entity.path.endsWith('.g.dart') &&
         !entity.path.endsWith('.freezed.dart'))
-      ...visibleForTestingSeams(
-        p.relative(entity.path),
-        entity.readAsStringSync(),
-      ),
+      ...visibleForTestingSeams(rel(entity.path), entity.readAsStringSync()),
 };
 
 Set<String> _loadList() {

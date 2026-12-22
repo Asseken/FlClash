@@ -89,6 +89,10 @@ class AppPath {
     return join(mHomeDirPath, 'database.sqlite');
   }
 
+  Future<String> get backgroundDirPath async {
+    return join(await homeDirPath, backgroundDirectoryName);
+  }
+
   Future<String> get usageDatabasePath async {
     final mHomeDirPath = await homeDirPath;
     return join(mHomeDirPath, 'usage.sqlite');

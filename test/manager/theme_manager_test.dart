@@ -39,4 +39,40 @@ void main() {
     expect(themes[1], same(themes[0]));
     expect(themes[2], isNot(same(themes[1])));
   });
+
+  testWidgets('background images make the theme surfaces transparent', (
+    tester,
+  ) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final themes = <ThemeData>[];
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: Consumer(
+          builder: (_, ref, _) {
+            themes.add(watchAppTheme(ref, Brightness.dark));
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    void update(ThemeProps Function(ThemeProps props) change) {
+      final notifier = container.read(themeSettingProvider.notifier);
+      notifier.value = change(notifier.value);
+    }
+
+    expect(themes.last.colorScheme.surface.a, 1.0);
+    final surface = themes.last.colorScheme.surface;
+
+    update((props) => props.copyWith(backgroundImage: 'wallpaper.png'));
+    await tester.pump();
+    final transparent = themes.last.colorScheme.surface;
+    expect(transparent.a, 0.0);
+    expect(transparent.withValues(alpha: 1), surface);
+
+    update((props) => props.copyWith(backgroundImageEnabled: false));
+    await tester.pump();
+    expect(themes.last.colorScheme.surface, surface);
+  });
 }
